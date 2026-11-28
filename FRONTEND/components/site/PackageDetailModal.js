@@ -231,11 +231,11 @@ export default function PackageDetailModal({ pkg, isOpen, onClose }) {
           )}
 
           {/* Tab Navigation */}
-          <div className="flex items-center p-1 bg-slate-100 rounded-2xl border border-slate-200 gap-1 font-bold text-xs">
+          <div className="flex items-center p-1 bg-slate-100 rounded-2xl border border-slate-200 gap-1 font-bold text-xs overflow-x-auto no-scrollbar scroll-smooth">
             <button
               type="button"
               onClick={() => setActiveTab('itinerary')}
-              className={`flex-1 py-2 px-3 rounded-xl transition-all text-center cursor-pointer ${
+              className={`flex-1 py-2 px-3 rounded-xl transition-all text-center cursor-pointer shrink-0 ${
                 activeTab === 'itinerary'
                   ? 'bg-slate-900 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -246,7 +246,7 @@ export default function PackageDetailModal({ pkg, isOpen, onClose }) {
             <button
               type="button"
               onClick={() => setActiveTab('summary')}
-              className={`flex-1 py-2 px-3 rounded-xl transition-all text-center cursor-pointer ${
+              className={`flex-1 py-2 px-3 rounded-xl transition-all text-center cursor-pointer shrink-0 ${
                 activeTab === 'summary'
                   ? 'bg-slate-900 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -257,7 +257,7 @@ export default function PackageDetailModal({ pkg, isOpen, onClose }) {
             <button
               type="button"
               onClick={() => setActiveTab('inclusions')}
-              className={`flex-1 py-2 px-3 rounded-xl transition-all text-center cursor-pointer ${
+              className={`flex-1 py-2 px-3 rounded-xl transition-all text-center cursor-pointer shrink-0 ${
                 activeTab === 'inclusions'
                   ? 'bg-slate-900 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -271,7 +271,7 @@ export default function PackageDetailModal({ pkg, isOpen, onClose }) {
           {activeTab === 'itinerary' && (
             <div className="space-y-3">
               {itinerary.map((dayItem, idx) => (
-                <div key={idx} className="flex gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div key={idx} className="flex flex-col sm:flex-row gap-2.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
                   <span className="px-2.5 sm:px-3 py-1 rounded-xl bg-teal-100 text-teal-900 font-extrabold text-xs shrink-0 self-start">
                     {dayItem.day}
                   </span>
