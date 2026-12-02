@@ -51,8 +51,8 @@ export default function ContactPage() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-300 block">Toll Free 24/7</span>
-                  <a href="tel:18002099287" className="text-sm font-bold text-white hover:text-amber-300 transition-colors truncate block">
-                    1800-209-9287
+                  <a href="tel:+918208024895" className="text-sm font-bold text-white hover:text-amber-300 transition-colors truncate block">
+                    +91-8208024895
                   </a>
                 </div>
               </div>
@@ -64,8 +64,8 @@ export default function ContactPage() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-300 block">WhatsApp Ticket Assist</span>
-                  <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-white hover:text-emerald-300 transition-colors truncate block">
-                    +91 98765 43210
+                  <a href="https://wa.me/918208024895" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-white hover:text-emerald-300 transition-colors truncate block">
+                    +91-8208024895
                   </a>
                 </div>
               </div>
@@ -77,8 +77,8 @@ export default function ContactPage() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-300 block">Corporate Email</span>
-                  <a href="mailto:support@vedbus.in" className="text-sm font-bold text-white hover:text-amber-300 transition-colors truncate block">
-                    support@vedbus.in
+                  <a href="mailto:care@vedbus.com" className="text-sm font-bold text-white hover:text-amber-300 transition-colors truncate block">
+                    care@vedbus.com
                   </a>
                 </div>
               </div>

@@ -278,7 +278,7 @@ export default function PrintableBoardingPassModal({ isOpen, onClose, ticketData
                   </svg>
                   {/* Small Center Logo */}
                   <div className="absolute inset-0 m-auto w-6 h-6 rounded bg-brand-scarlet text-white flex items-center justify-center text-[8px] font-bold shadow-xs">
-                    YB
+                    VB
                   </div>
                 </div>
 
@@ -300,7 +300,7 @@ export default function PrintableBoardingPassModal({ isOpen, onClose, ticketData
                   <span className="material-symbols-outlined text-[18px] text-emerald-600 shrink-0 mt-0.5">call</span>
                   <div>
                     <strong className="text-slate-900 block">Captain &amp; Support Contact:</strong>
-                    <span>Driver: <strong>{driverName}</strong> ({driverPhone}) • 24x7 Helpline: <strong>+91 99220 54321</strong></span>
+                    <span>Driver: <strong>{driverName}</strong> ({driverPhone}) • 24x7 Helpline: <strong>+91-8208024895</strong></span>
                   </div>
                 </div>
 

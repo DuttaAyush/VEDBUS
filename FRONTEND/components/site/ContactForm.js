@@ -68,18 +68,28 @@ export default function ContactForm() {
                     <span className="material-symbols-outlined text-[18px]">call</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-slate-400 uppercase font-bold tracking-wider">Toll-Free Helpline</span>
-                    <span className="text-sm font-bold text-white">1800-209-9287</span>
+                    <span className="block text-[10px] text-slate-400 uppercase font-bold tracking-wider">24/7 Toll-Free / Helpline</span>
+                    <a href="tel:+918208024895" className="text-sm font-bold text-white hover:text-amber-300 transition-colors">+91-8208024895</a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">send_to_mobile</span>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] text-slate-400 uppercase font-bold tracking-wider">WhatsApp Ticket Assist</span>
+                    <a href="https://wa.me/918208024895" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-white hover:text-emerald-300 transition-colors">+91-8208024895</a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-[18px]">mail</span>
                   </div>
                   <div>
                     <span className="block text-[10px] text-slate-400 uppercase font-bold tracking-wider">Email Concierge</span>
-                    <span className="text-sm font-bold text-white">support@vedbus.in</span>
+                    <a href="mailto:care@vedbus.com" className="text-sm font-bold text-white hover:text-amber-300 transition-colors">care@vedbus.com</a>
                   </div>
                 </div>
               </div>

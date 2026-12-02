@@ -12,7 +12,7 @@ export default function Footer() {
             <Link href="/" className="inline-block mb-3">
               <div className="px-2.5 py-1 bg-white/95 rounded-xl border border-white/20 shadow-sm inline-flex items-center justify-center">
                 <img
-                  alt="YatraBus Logo"
+                  alt="VedBus Logo"
                   className="h-6 w-auto object-contain"
                   src="/images/logo.png"
                   loading="lazy"
@@ -23,9 +23,25 @@ export default function Footer() {
             <p className="text-xs text-slate-400 leading-relaxed mb-4">
               India&apos;s dedicated bus reservation and curated tour booking network. Fast, reliable, and verified comfort.
             </p>
-            <div className="text-xs font-bold text-white flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-brand-scarlet text-[18px]">support_agent</span>
-              24/7 Helpline: 1800-209-9287
+            <div className="space-y-1.5 text-xs">
+              <div className="font-bold text-white flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-brand-scarlet text-[18px]">support_agent</span>
+                <a href="tel:+918208024895" className="hover:text-amber-300 transition-colors">
+                  24/7 Helpline: +91-8208024895
+                </a>
+              </div>
+              <div className="font-semibold text-slate-300 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-emerald-400 text-[16px]">chat</span>
+                <a href="https://wa.me/918208024895" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition-colors">
+                  WhatsApp Assist: +91-8208024895
+                </a>
+              </div>
+              <div className="font-semibold text-slate-300 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-amber-400 text-[16px]">mail</span>
+                <a href="mailto:care@vedbus.com" className="hover:text-white transition-colors">
+                  care@vedbus.com
+                </a>
+              </div>
             </div>
             <div className="mt-3 text-[11px] text-slate-400 leading-relaxed">
               <span className="font-semibold text-slate-300">Office:</span> Block No 132, Shriram Tower, Next to N.I.T, Kingsway, Civil Line, Sadar, Nagpur, Maharashtra - 440001
