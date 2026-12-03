@@ -399,6 +399,31 @@ router.post(['/', '/create'], async (req: Request, res: Response) => {
       },
     });
 
+    // Save passenger gender markers ('ladies' / 'male') into Trip.seatStatuses
+    if (validTrip) {
+      try {
+        const currentStatuses =
+          validTrip.seatStatuses && typeof validTrip.seatStatuses === 'object' && !Array.isArray(validTrip.seatStatuses)
+            ? { ...(validTrip.seatStatuses as Record<string, string>) }
+            : {};
+
+        for (const s of selectedSeats) {
+          const sId = String(s?.id || s?.name || s);
+          const sGender = typeof s === 'object' && s?.gender ? String(s.gender).toLowerCase() : 'male';
+          if (sId) {
+            currentStatuses[sId] = sGender === 'female' ? 'ladies' : 'male';
+          }
+        }
+
+        await prisma.trip.update({
+          where: { id: String(tripId) },
+          data: { seatStatuses: currentStatuses },
+        });
+      } catch (statusErr) {
+        console.warn('[bookings/create] Failed to update trip seatStatuses:', statusErr);
+      }
+    }
+
     // 3. Release any active hold once booking is confirmed
     if (lockHolderId) {
       await releaseSeats(String(tripId), seatIds, String(lockHolderId));
@@ -464,6 +489,31 @@ router.delete('/:id', authenticateJWT, async (req: AuthRequest, res: Response) =
       where: { id },
       data: { status: 'Cancelled' },
     });
+
+    // Clear 'ladies' / 'male' markers for cancelled seats in Trip.seatStatuses
+    if (booking.tripId && Array.isArray(booking.seatNumbers) && booking.seatNumbers.length > 0) {
+      try {
+        const trip = await prisma.trip.findUnique({ where: { id: booking.tripId } });
+        if (trip?.seatStatuses && typeof trip.seatStatuses === 'object' && !Array.isArray(trip.seatStatuses)) {
+          const updatedStatuses = { ...(trip.seatStatuses as Record<string, string>) };
+          let changed = false;
+          for (const seatId of booking.seatNumbers) {
+            if (updatedStatuses[seatId] === 'ladies' || updatedStatuses[seatId] === 'male') {
+              delete updatedStatuses[seatId];
+              changed = true;
+            }
+          }
+          if (changed) {
+            await prisma.trip.update({
+              where: { id: trip.id },
+              data: { seatStatuses: updatedStatuses },
+            });
+          }
+        }
+      } catch (statusErr) {
+        console.warn('[bookings/:id DELETE] Failed to clear trip seatStatuses:', statusErr);
+      }
+    }
 
     return sendSuccess(res, { booking: updated }, 'Booking cancelled successfully.');
   } catch (err) {
