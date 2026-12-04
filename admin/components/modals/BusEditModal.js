@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import AdminShell from "@/components/layout/AdminShell";
+import AdminModal from "@/components/ui/AdminModal";
 import { adminFetch } from "@/lib/api";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -69,6 +69,57 @@ const PHOTO_CATEGORIES = [
   { id: "amenities", name: "Amenities & Tech" },
 ];
 
+const CURATED_FLEET_PRESETS = [
+  {
+    url: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop",
+    category: "sleeper",
+    categoryName: "Sleeper Berths",
+    caption: "36-Berth Luxury Sleeper Coach (1+2 Layout)",
+    badge: "Flagship Sleeper",
+    isPrimary: true,
+  },
+  {
+    url: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1200&auto=format&fit=crop",
+    category: "sleeper",
+    categoryName: "Sleeper Berths",
+    caption: "Lower Deck Single Window Berth with UV Tint",
+    badge: "Solo Traveler Choice",
+    isPrimary: false,
+  },
+  {
+    url: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
+    category: "sleeper",
+    categoryName: "Sleeper Berths",
+    caption: "Upper Deck Double Sharing Berth with Reading Console",
+    badge: "Couples & Family",
+    isPrimary: false,
+  },
+  {
+    url: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=1200&auto=format&fit=crop",
+    category: "interiors",
+    categoryName: "Cabin Ambiance",
+    caption: "Ambient Starlight LED Ceiling with Low Noise Acoustic Panels",
+    badge: "Mood Lighting",
+    isPrimary: false,
+  },
+  {
+    url: "https://images.unsplash.com/photo-1557223562-6c77ef16210f?q=80&w=1200&auto=format&fit=crop",
+    category: "exterior",
+    categoryName: "Exterior Fleet",
+    caption: "Aerodynamic Volvo Multi-Axle Exterior Coach",
+    badge: "Euro-6 Luxury",
+    isPrimary: false,
+  },
+  {
+    url: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?q=80&w=1200&auto=format&fit=crop",
+    category: "amenities",
+    categoryName: "Amenities & Tech",
+    caption: "Dedicated 45W Type-C Fast Charger & Bedside Switch",
+    badge: "Fast Charging",
+    isPrimary: false,
+  },
+];
+
 // ── Sub-components ────────────────────────────────────────────────────────────
 
 function SectionCard({ icon, title, subtitle, children, rightAction }) {
@@ -97,9 +148,9 @@ function Label({ children, required }) {
   );
 }
 
-export default function EditBusPage({ id }) {
+export default function BusEditModal({ isOpen = true, onClose, busId: propBusId, onUpdated }) {
   const router = useRouter();
-  const busId = id;
+  const busId = propBusId;
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -122,7 +173,8 @@ export default function EditBusPage({ id }) {
   const [newPhotoBadge, setNewPhotoBadge] = useState("");
 
   useEffect(() => {
-    if (!busId) return;
+    if (!isOpen || !busId) return;
+    setIsLoading(true);
     adminFetch(`/api/admin/fleet/${busId}`)
       .then(res => res.json())
       .then(data => {
@@ -172,7 +224,7 @@ export default function EditBusPage({ id }) {
         setErrorMsg("Failed to load bus: " + err.message);
         setIsLoading(false);
       });
-  }, [busId]);
+  }, [isOpen, busId]);
 
   const toggleAmenity = (id) => {
     setSelectedAmenities(prev => {
@@ -217,6 +269,13 @@ export default function EditBusPage({ id }) {
     })));
   };
 
+  const handleLoadCuratedPresets = () => {
+    if (photos.length > 0 && !window.confirm("Append curated 36-seat sleeper luxury photos to this bus?")) {
+      return;
+    }
+    setPhotos(prev => [...prev, ...CURATED_FLEET_PRESETS]);
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
     if (!regPlate.trim()) {
@@ -252,7 +311,7 @@ export default function EditBusPage({ id }) {
       if (res.ok && data.success) {
         setSuccessMsg("Bus fleet details and photos saved successfully!");
         setTimeout(() => {
-          router.push("/buses");
+          onUpdated?.(); onClose?.();
         }, 1200);
       } else {
         setErrorMsg(data.message || "Failed to update bus");
@@ -273,7 +332,7 @@ export default function EditBusPage({ id }) {
   const primaryPhoto = photos.find(p => p.isPrimary) || photos[0];
 
   return (
-    <AdminShell>
+    <AdminModal isOpen={isOpen} onClose={onClose} title={`Edit Bus ${regPlate || propBusId || ""}`} subtitle={"Update fleet vehicle details, amenities, and gallery photos."}>
       {/* Breadcrumb */}
       <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", marginBottom: "0.625rem", fontSize: "0.8125rem" }}>
         <Link href="/dashboard" style={{ color: "#64748B", textDecoration: "none" }}>Dashboard</Link>
@@ -394,7 +453,20 @@ export default function EditBusPage({ id }) {
               icon="photo_library"
               title="Bus Photo & Fleet Gallery Manager"
               subtitle={`Manage high-resolution images for this coach (${photos.length} photos assigned). Displayed on Customer /gallery page.`}
-              rightAction={null}
+              rightAction={
+                <button
+                  type="button"
+                  onClick={handleLoadCuratedPresets}
+                  style={{
+                    padding: "0.375rem 0.75rem", borderRadius: 6, border: "1px solid #BFDBFE",
+                    backgroundColor: "#EFF6FF", color: "#1D4ED8", fontSize: "0.75rem", fontWeight: 600,
+                    cursor: "pointer", display: "flex", alignItems: "center", gap: "0.375rem",
+                  }}
+                >
+                  <span className="material-symbols-outlined" style={{ fontSize: 15 }}>add_photo_alternate</span>
+                  Load Curated 36-Seat Photos
+                </button>
+              }
             >
               {/* Existing Photos Grid */}
               {photos.length === 0 ? (
@@ -673,6 +745,6 @@ export default function EditBusPage({ id }) {
           </div>
         </div>
       )}
-    </AdminShell>
+    </AdminModal>
   );
 }

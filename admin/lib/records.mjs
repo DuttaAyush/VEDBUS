@@ -1,4 +1,4 @@
-export const recordHref = (section, id, action = 'view') => `/${section}/${action}?id=${encodeURIComponent(id)}`;
+export const recordHref = (section, id, action = 'view') => `/${section}?${action === 'view' ? 'id' : action}=${encodeURIComponent(id)}`;
 export const displayId = (id = '') => id.length > 16 ? `${id.slice(0, 8)}…${id.slice(-4)}` : id;
 export const money = (value) => value == null ? '—' : `₹${Number(value).toLocaleString('en-IN')}`;
 export const dateTime = (value) => value && !Number.isNaN(new Date(value).getTime()) ? new Date(value).toLocaleString('en-IN') : '—';
