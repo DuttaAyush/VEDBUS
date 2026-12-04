@@ -6,7 +6,7 @@ import AdminModal from "@/components/ui/AdminModal";
 import AdminBoardingPassModal from "@/components/ui/AdminBoardingPassModal";
 import { adminFetch } from "@/lib/api";
 
-export default function PackageBookingDetailModal({ isOpen = true, onClose, bookingId: propBookingId, onUpdated }) {
+export default function PackageBookingDetailModal({ isOpen = true, onClose, bookingId: propBookingId, onUpdated, onStatusUpdated }) {
   const bookingId = propBookingId || "";
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -57,6 +57,7 @@ export default function PackageBookingDetailModal({ isOpen = true, onClose, book
         setBooking(prev => prev ? { ...prev, status: targetStatus } : prev);
         showToast(`Package booking status marked as ${targetStatus}`);
         onUpdated?.();
+        onStatusUpdated?.();
       } else {
         showToast(data.message || "Failed to update package booking status");
       }

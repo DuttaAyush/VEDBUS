@@ -6,7 +6,8 @@ import AdminModal from "@/components/ui/AdminModal";
 import AdminBoardingPassModal from "@/components/ui/AdminBoardingPassModal";
 import { adminFetch } from "@/lib/api";
 
-export default function BookingDetailModal({ isOpen = true, onClose, bookingId: propBookingId, onUpdated }) {
+export default function BookingDetailModal({ isOpen = true, onClose, bookingId: propBookingId, onUpdated, onStatusUpdated }) {
+  const bookingId = propBookingId || "";
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState("Confirmed");
@@ -15,38 +16,10 @@ export default function BookingDetailModal({ isOpen = true, onClose, bookingId: 
   const [isUpdating, setIsUpdating] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
 
-  const [bookingId, setBookingId] = useState(() => {
-    if (id && id !== "default") return id;
-    if (params?.id && params.id !== "default") return params.id;
-    return "";
-  });
-
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(""), 3500);
   };
-
-  useEffect(() => {
-    let resolved = id || params?.id || "";
-    if (!resolved || resolved === "default") {
-      if (typeof window !== "undefined") {
-        const urlParams = new URLSearchParams(window.location.search);
-        const qId = urlParams.get("id");
-        if (qId && qId !== "default") {
-          resolved = qId;
-        } else {
-          const segments = window.location.pathname.split("/").filter(Boolean);
-          const last = segments[segments.length - 1];
-          if (last && !["bookings", "view", "default"].includes(last)) {
-            resolved = decodeURIComponent(last);
-          }
-        }
-      }
-    }
-    if (resolved && resolved !== "default") {
-      setBookingId(resolved);
-    }
-  }, [id, params]);
 
   useEffect(() => {
     if (!isOpen || !bookingId) { setLoading(false); return; }
@@ -82,6 +55,7 @@ export default function BookingDetailModal({ isOpen = true, onClose, bookingId: 
         setBooking(prev => prev ? { ...prev, status: targetStatus } : prev);
         showToast(`Booking marked as ${targetStatus}`);
         onUpdated?.();
+        onStatusUpdated?.();
       } else {
         showToast(data.message || "Failed to update booking status");
       }
