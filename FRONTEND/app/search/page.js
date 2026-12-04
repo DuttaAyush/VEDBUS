@@ -25,7 +25,13 @@ function SearchContent() {
   const searchParams = useSearchParams();
   const initialFrom = searchParams.get('from') || 'Nagpur';
   const initialTo = searchParams.get('to') || 'Pune';
-  const initialDate = searchParams.get('date') || 'Tomorrow, 24 Oct';
+  const initialDate = searchParams.get('date') || (() => {
+    const now = new Date();
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    const istTomorrow = new Date(utcMs + 330 * 60000);
+    istTomorrow.setDate(istTomorrow.getDate() + 1);
+    return `Tomorrow, ${istTomorrow.getDate()} ${istTomorrow.toLocaleDateString('en-US', { month: 'short' })} ${istTomorrow.getFullYear()}`;
+  })();
 
   const [buses, setBuses] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -46,20 +52,20 @@ function SearchContent() {
   });
 
   const getDayOfWeek = (rawDepDate, fallback) => {
-    if (rawDepDate) {
-      try {
-        const d = new Date(rawDepDate);
-        if (!isNaN(d.getTime())) {
-          return d.toLocaleDateString('en-IN', { weekday: 'long' });
-        }
-      } catch (e) {}
-    }
-    if (fallback && typeof fallback === 'string') {
+    const candidates = [rawDepDate, selectedDate?.mainText, fallback];
+    for (const raw of candidates) {
+      if (!raw || typeof raw !== 'string') continue;
+      const cleaned = raw.replace(/^(Today|Tomorrow),\s*/i, '').trim();
+      const withYear = /\d{4}/.test(cleaned) ? cleaned : `${cleaned} ${new Date().getFullYear()}`;
+      const d = new Date(withYear);
+      if (!isNaN(d.getTime()) && d.getFullYear() > 2020) {
+        return d.toLocaleDateString('en-IN', { weekday: 'long' });
+      }
       const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const found = days.find(d => fallback.toLowerCase().includes(d.toLowerCase()));
+      const found = days.find(day => raw.toLowerCase().includes(day.toLowerCase()));
       if (found) return found;
     }
-    return 'Thursday';
+    return new Date().toLocaleDateString('en-IN', { weekday: 'long' });
   };
 
   const fetchBuses = async (queryFrom = fromCity, queryTo = toCity, queryDate = selectedDate?.mainText) => {
