@@ -12,7 +12,9 @@ const select = { id: true, name: true, email: true, phone: true, role: true, isA
 export async function ensureSuperAdminInDb() {
   const superEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@vedbus.in').trim().toLowerCase();
   const superPass = process.env.SUPER_ADMIN_PASSWORD || 'SuperSecretPassword@2026';
-  const existing = await prisma.admin.findUnique({ where: { email: superEmail } });
+  const existing = await prisma.admin.findFirst({
+    where: { OR: [{ email: superEmail }, { phone: '+919999988888' }] },
+  });
   if (!existing) {
     await prisma.admin.create({
       data: {
@@ -35,7 +37,11 @@ export async function ensureSuperAdminInDb() {
 // ── GET /api/admin/admins (Super Admin only) ─────────────────────────
 router.get('/', async (_req, res) => {
   try {
-    await ensureSuperAdminInDb();
+    try {
+      await ensureSuperAdminInDb();
+    } catch (seedErr) {
+      console.warn('[admins GET] ensureSuperAdminInDb warning:', seedErr);
+    }
     const admins = await prisma.admin.findMany({ select, orderBy: { createdAt: 'asc' } });
     return sendSuccess(res, admins);
   } catch {
