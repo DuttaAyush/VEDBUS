@@ -1,4 +1,4 @@
-# YATRABUS — Luxury Bus Ticketing & Tour Packages Platform
+# vedbus — Luxury Bus Ticketing & Tour Packages Platform
 # Operated under Legal Venture: Roshni Tours & Travels
 
 [![Express 5.2.1](https://img.shields.io/badge/Express-5.2.1-green.svg)](https://expressjs.com/)
@@ -7,7 +7,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-blue.svg)](https://www.postgresql.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 
-YATRABUS (operated by Roshni Tours & Travels) is an enterprise-grade luxury bus reservation and spiritual/domestic tour package booking platform. Built with a unified **Express 5** backend serving both a **Next.js customer portal** and an **administrative dashboard**.
+vedbus (operated by Roshni Tours & Travels) is an enterprise-grade luxury bus reservation and spiritual/domestic tour package booking platform. Built with a unified **Express 5** backend serving both a **Next.js customer portal** and an **administrative dashboard**.
 
 ---
 
@@ -15,7 +15,7 @@ YATRABUS (operated by Roshni Tours & Travels) is an enterprise-grade luxury bus 
 
 ```
                       ┌──────────────────────────────────────────────┐
-                      │           YATRABUS Monorepo                  │
+                      │           vedbus Monorepo                  │
                       └──────────────────────┬───────────────────────┘
                                              │
                ┌─────────────────────────────┼─────────────────────────────┐
@@ -48,10 +48,10 @@ YATRABUS (operated by Roshni Tours & Travels) is an enterprise-grade luxury bus 
 
 | Folder | Technology | Port | Description |
 |---|---|---|---|
-| [`/BACKEND`](file:///d:/New%20folder/YATRABUS/BACKEND) | Node.js 20+, Express 5, TypeScript, Prisma | `5000` | Unified REST API server with two-phase seat locking, JWT auth, and admin gatekeeper |
-| [`/FRONTEND`](file:///d:/New%20folder/YATRABUS/FRONTEND) | Next.js 16.3 (Turbopack), React 19, Tailwind CSS | `3000` | Customer-facing booking portal, search, seat selection, and tour package explorer |
-| [`/ADMIN`](file:///d:/New%20folder/YATRABUS/ADMIN) | Next.js 16.3 (Turbopack), React 19 | `3001` | Administrative control panel for operations, fleet, bookings, trips, and analytics |
-| [`BACKEND.md`](file:///d:/New%20folder/YATRABUS/BACKEND.md) | Markdown | — | Architectural decisions, database choices, gatekeeper design, and complete route directory |
+| [`/BACKEND`](file:///d:/New%20folder/vedbus/BACKEND) | Node.js 20+, Express 5, TypeScript, Prisma | `5000` | Unified REST API server with two-phase seat locking, JWT auth, and admin gatekeeper |
+| [`/FRONTEND`](file:///d:/New%20folder/vedbus/FRONTEND) | Next.js 16.3 (Turbopack), React 19, Tailwind CSS | `3000` | Customer-facing booking portal, search, seat selection, and tour package explorer |
+| [`/ADMIN`](file:///d:/New%20folder/vedbus/ADMIN) | Next.js 16.3 (Turbopack), React 19 | `3001` | Administrative control panel for operations, fleet, bookings, trips, and analytics |
+| [`BACKEND.md`](file:///d:/New%20folder/vedbus/BACKEND.md) | Markdown | — | Architectural decisions, database choices, gatekeeper design, and complete route directory |
 
 ---
 
@@ -132,7 +132,7 @@ After running `npm run seed` in the `BACKEND` directory, log in with:
 
 | Portal | URL | Role | Email | Password |
 |---|---|---|---|---|
-| **Admin Portal** | `http://localhost:3001` | `ADMIN` | `admin@yatrabus.in` | `Password@123` |
+| **Admin Portal** | `http://localhost:3001` | `ADMIN` | `admin@vedbus.in` | `Password@123` |
 | **Customer Portal** | `http://localhost:3000` | `USER` | `rahul.sharma@example.com` | `Password@123` |
 
 ---

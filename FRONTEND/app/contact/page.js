@@ -128,7 +128,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Office 2 */}
+{/*             
               <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all space-y-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[10px] font-extrabold uppercase">
                   EXPRESS HUB
@@ -143,7 +143,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Office 3 */}
+             
               <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-all space-y-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[10px] font-extrabold uppercase">
                   TERMINAL OFFICE
@@ -156,7 +156,8 @@ export default function ContactPage() {
                   <span className="material-symbols-outlined text-[16px]">schedule</span>
                   <span>Counter Open: 06:00 AM - 11:00 PM</span>
                 </div>
-              </div>
+              </div> */}
+              
             </div>
           </div>
 

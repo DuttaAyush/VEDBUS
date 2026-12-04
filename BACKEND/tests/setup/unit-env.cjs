@@ -5,7 +5,7 @@ const path = require('node:path');
 process.env.NODE_ENV = 'test';
 // This is intentionally unroutable. Unit tests must never obtain a usable DB
 // URL from the shell or a developer .env file.
-process.env.DATABASE_URL = 'postgresql://unit-only.invalid/yatrabus_unit';
+process.env.DATABASE_URL = 'postgresql://unit-only.invalid/vedbus_unit';
 process.env.JWT_ACCESS_SECRET = 'unit-only-access-secret-not-for-production';
 process.env.JWT_REFRESH_SECRET = 'unit-only-refresh-secret-not-for-production';
 process.env.REDIS_URL = '';

@@ -394,7 +394,7 @@ export default function SettingsPage() {
                     </span>
                     <input
                       type="email"
-                      value={currentUser?.email || "admin@yatrabus.in"}
+                      value={currentUser?.email || "admin@vedbus.in"}
                       disabled
                       style={{
                         width: "100%", paddingLeft: 38, paddingRight: 40, paddingTop: 10, paddingBottom: 10,
@@ -947,7 +947,7 @@ export default function SettingsPage() {
                   <input
                     type="email"
                     required
-                    placeholder="e.g. ramesh@yatrabus.in"
+                    placeholder="e.g. ramesh@vedbus.in"
                     value={newAdminEmail}
                     onChange={e => setNewAdminEmail(e.target.value)}
                     style={{

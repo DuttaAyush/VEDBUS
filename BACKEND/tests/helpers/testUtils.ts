@@ -31,7 +31,7 @@ export async function ensureTestUser() {
       create: {
         id: TEST_USER_ID,
         name: 'Test Customer',
-        email: 'test.customer@yatrabus.test',
+        email: 'test.customer@vedbus.test',
         phone: '+919000000001',
         passwordHash: '$2a$12$abcdefghijklmnopqrstuv1234567890abcdefghijklmnopqrstu',
         role: 'USER',
@@ -48,7 +48,7 @@ export function useIntegrationFixture() {
   const suffix = randomUUID();
   const password = 'Fixture-password-123!';
   const account = (label: string) => ({
-    id: randomUUID(), name: `Fixture ${label}`, email: `${label}-${suffix}@yatrabus.test`,
+    id: randomUUID(), name: `Fixture ${label}`, email: `${label}-${suffix}@vedbus.test`,
     phone: `+91${BigInt(`0x${randomUUID().replace(/-/g, '').slice(0, 12)}`).toString().slice(-10).padStart(10, '0')}`,
     passwordHash: bcrypt.hashSync(password, 4), role: 'USER' as const, isActive: true, tokenVersion: 0,
   });

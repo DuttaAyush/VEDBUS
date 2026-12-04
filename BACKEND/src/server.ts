@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT) || 5035;
 // ── Start Server ──────────────────────────────────────────────────
 export const server = app.listen(PORT, () => {
   console.log(
-    `[yatrabus-api] Server running → http://localhost:${PORT} | ENV: ${process.env.NODE_ENV || 'development'}`
+    `[vedbus-api] Server running → http://localhost:${PORT} | ENV: ${process.env.NODE_ENV || 'development'}`
   );
 });
 
@@ -20,9 +20,9 @@ let isShuttingDown = false;
 const shutdown = (signal: string) => {
   if (isShuttingDown) return;
   isShuttingDown = true;
-  console.log(`[yatrabus-api] ${signal} received. Shutting down gracefully...`);
+  console.log(`[vedbus-api] ${signal} received. Shutting down gracefully...`);
   server.close(() => {
-    console.log('[yatrabus-api] HTTP server closed.');
+    console.log('[vedbus-api] HTTP server closed.');
     process.exit(0);
   });
 };

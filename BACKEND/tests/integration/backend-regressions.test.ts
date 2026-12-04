@@ -59,7 +59,7 @@ describe('isolated backend integration regressions', () => {
         tripId: fixture.tripId,
         selectedSeats: ['L1'],
         passengers: [{ name: 'Integration Passenger', age: 34, gender: 'female', seat: 'L1' }],
-        contact: { email: 'passenger@integration.yatrabus.test', phone: '+919000000001' },
+        contact: { email: 'passenger@integration.vedbus.test', phone: '+919000000001' },
         requestKey: `booking-${fixture.tripId}`,
         totalAmount: 105,
       });
@@ -85,7 +85,7 @@ describe('isolated backend integration regressions', () => {
         travelersCount: 1,
         travelDate: '2099-01-01',
         travelers: [{ name: 'Integration Traveler', age: 34 }],
-        contact: { email: 'traveler@integration.yatrabus.test', phone: '+919000000002' },
+        contact: { email: 'traveler@integration.vedbus.test', phone: '+919000000002' },
         requestKey: `package-${fixture.packageId}`,
         totalAmount: 263,
       });

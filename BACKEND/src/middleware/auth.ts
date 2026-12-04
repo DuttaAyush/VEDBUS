@@ -5,10 +5,10 @@ import { sendError } from '../utils/response';
 // ── Validate secrets or provide fallback defaults ─────────────────
 export const ACCESS_SECRET =
   process.env.JWT_ACCESS_SECRET ||
-  'yatrabus_jwt_access_secret_fallback_key_2026_super_secure_random_production_default';
+  'vedbus_jwt_access_secret_fallback_key_2026_super_secure_random_production_default';
 export const REFRESH_SECRET =
   process.env.JWT_REFRESH_SECRET ||
-  'yatrabus_jwt_refresh_secret_fallback_key_2026_super_secure_random_production_default';
+  'vedbus_jwt_refresh_secret_fallback_key_2026_super_secure_random_production_default';
 
 if (!process.env.JWT_ACCESS_SECRET || !process.env.JWT_REFRESH_SECRET) {
   console.warn(

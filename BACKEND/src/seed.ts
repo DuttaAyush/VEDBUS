@@ -339,7 +339,7 @@ async function main() {
       {
         id: 'cf83b6c9-7799-4a9b-8516-21c9403fe5f8',
         name: 'Super Admin',
-        email: 'admin@yatrabus.in',
+        email: 'admin@vedbus.in',
         phone: '+919876543210',
         passwordHash: defaultPasswordHash,
         role: 'SUPER_ADMIN',
@@ -355,7 +355,7 @@ async function main() {
       },
       {
         name: 'Operations Manager',
-        email: 'ops@yatrabus.in',
+        email: 'ops@vedbus.in',
         phone: '+919876500001',
         passwordHash: defaultPasswordHash,
         role: 'ADMIN',
@@ -375,11 +375,11 @@ async function main() {
     },
   });
 
-  // Also seed customer@yatrabus.in for backward compatibility
+  // Also seed customer@vedbus.in for backward compatibility
   await prisma.user.create({
     data: {
-      name: 'Rahul Sharma (YatraBus)',
-      email: 'customer@yatrabus.in',
+      name: 'Rahul Sharma (vedbus)',
+      email: 'customer@vedbus.in',
       phone: '+919811122234',
       passwordHash: defaultPasswordHash,
       role: 'USER',

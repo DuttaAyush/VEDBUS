@@ -82,7 +82,7 @@ export default function Sidebar({ isOpen, onClose, user }) {
             }}>
               <img
                 src="/logo.png"
-                alt="YatraBus Logo"
+                alt="VedBus Logo"
                 style={{
                   height: 32,
                   width: "auto",

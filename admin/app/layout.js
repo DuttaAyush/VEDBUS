@@ -2,8 +2,8 @@ import "./globals.css";
 import AuthGate from '@/components/layout/AuthGate';
 
 export const metadata = {
-  title: "YatraBus Admin Panel",
-  description: "YatraBus internal admin panel — fleet, bookings, packages & analytics.",
+  title: "VedBus Admin Panel",
+  description: "VedBus internal admin panel — fleet, bookings, packages & analytics.",
 };
 
 export default function RootLayout({ children }) {

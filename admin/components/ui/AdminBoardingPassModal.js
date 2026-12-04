@@ -163,12 +163,12 @@ export default function AdminBoardingPassModal({ isOpen, onClose, ticketData }) 
                   color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
                   fontWeight: 900, fontSize: "1.25rem", fontFamily: "serif"
                 }}>
-                  YB
+                  VB
                 </div>
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <span style={{ fontSize: "1.125rem", fontWeight: 800, letterSpacing: "0.03em" }}>
-                      YATRA<span style={{ color: "#FBBF24" }}>BUS</span>
+                      VED<span style={{ color: "#FBBF24" }}>BUS</span>
                     </span>
                     <span style={{
                       fontSize: "0.625rem", fontWeight: 800, padding: "0.15rem 0.5rem",

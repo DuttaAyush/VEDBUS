@@ -26,7 +26,7 @@ export async function createIntegrationFixture(label: string): Promise<Integrati
   const tripId = randomUUID();
   const packageId = randomUUID();
   const now = Date.now();
-  const email = `${label}-${userId}@integration.yatrabus.test`;
+  const email = `${label}-${userId}@integration.vedbus.test`;
   const origin = `Integration Origin ${label}`;
   const destination = `Integration Destination ${label}`;
 

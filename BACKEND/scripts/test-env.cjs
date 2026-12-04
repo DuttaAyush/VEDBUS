@@ -4,7 +4,7 @@ const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const process = require('node:process');
 
-const TEST_DATABASE_NAME_PATTERN = /^yatrabus_test(?:[._-][a-z0-9]+)*$/i;
+const TEST_DATABASE_NAME_PATTERN = /^vedbus_test(?:[._-][a-z0-9]+)*$/i;
 
 function validateEnvironment(env) {
   const databaseUrl = env.TEST_DATABASE_URL;
@@ -17,7 +17,7 @@ function validateEnvironment(env) {
     throw new Error('Integration tests require TEST_DATABASE_ISOLATED=true.');
   }
   if (!databaseName || !TEST_DATABASE_NAME_PATTERN.test(databaseName)) {
-    throw new Error('TEST_DATABASE_NAME must be a dedicated name matching yatrabus_test[_-suffix].');
+    throw new Error('TEST_DATABASE_NAME must be a dedicated name matching vedbus_test[_-suffix].');
   }
 
   let parsed;
@@ -80,7 +80,7 @@ if (require.main === module) {
   }
 
   const migrate = process.argv[2] === '--migrate';
-  if (migrate) process.env.YATRABUS_TEST_PRISMA_PRELOAD = 'true';
+  if (migrate) process.env.vedbus_TEST_PRISMA_PRELOAD = 'true';
   const args = migrate
     ? ['--require', __filename, require.resolve('prisma/build/index.js'), 'migrate', 'deploy']
     : [require.resolve('jest/bin/jest.js'), '--selectProjects', 'integration', '--runInBand', '--detectOpenHandles', ...process.argv.slice(2)];
@@ -92,7 +92,7 @@ if (require.main === module) {
   process.exit(result.status === null ? 1 : result.status);
 }
 
-if (require.main !== module && process.env.YATRABUS_TEST_PRISMA_PRELOAD === 'true') {
+if (require.main !== module && process.env.vedbus_TEST_PRISMA_PRELOAD === 'true') {
   configure();
   disableDotenv();
 }

@@ -32,7 +32,7 @@ function createAuthApp() {
 }
 
 describe('Admin OTP verification flow', () => {
-  const superAdminEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@yatrabus.in').toLowerCase();
+  const superAdminEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@vedbus.in').toLowerCase();
   const superAdminPassword = process.env.SUPER_ADMIN_PASSWORD || 'SuperSecretPassword@2026';
 
   beforeEach(() => {

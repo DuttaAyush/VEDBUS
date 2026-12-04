@@ -220,7 +220,7 @@ export default function LoginPage() {
               margin: 0,
             }}
           >
-            YatraBus Admin Portal
+            VedBus Admin Portal
           </h1>
           <p style={{ color: "#64748B", fontSize: "0.875rem", marginTop: 6, lineHeight: 1.4 }}>
             Secure sign in with two-factor OTP verification
@@ -364,7 +364,7 @@ export default function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={isSuper ? "superadmin@yatrabus.in" : "admin@yatrabus.in"}
+                placeholder={isSuper ? "superadmin@vedbus.in" : "admin@vedbus.in"}
                 required
                 autoComplete="email"
                 style={{

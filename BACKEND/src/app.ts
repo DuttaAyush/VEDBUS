@@ -139,7 +139,7 @@ app.get('/health', async (_req: Request, res: Response) => {
 
   res.status(200).json({
     status: 'ok',
-    service: 'yatrabus-api',
+    service: 'vedbus-api',
     database: dbStatus,
     ...(dbError && { databaseError: dbError }),
     seatLock: getSeatLockEngineStatus(),

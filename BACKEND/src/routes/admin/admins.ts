@@ -10,7 +10,7 @@ router.use(authenticateJWT, isSuperAdmin);
 const select = { id: true, name: true, email: true, phone: true, role: true, isActive: true, createdAt: true } as const;
 
 export async function ensureSuperAdminInDb() {
-  const superEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@yatrabus.in').trim().toLowerCase();
+  const superEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@vedbus.in').trim().toLowerCase();
   const superPass = process.env.SUPER_ADMIN_PASSWORD || 'SuperSecretPassword@2026';
   const existing = await prisma.admin.findUnique({ where: { email: superEmail } });
   if (!existing) {
@@ -93,7 +93,7 @@ router.patch('/:id', async (req: AuthRequest, res) => {
     const target = await prisma.admin.findUnique({ where: { id } });
     if (!target) return sendError(res, 'Admin not found.', 404);
 
-    const superEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@yatrabus.in').trim().toLowerCase();
+    const superEmail = (process.env.SUPER_ADMIN_EMAIL || 'superadmin@vedbus.in').trim().toLowerCase();
     const isTargetSuper = target.role === 'SUPER_ADMIN' || target.email.toLowerCase() === superEmail;
 
     const { name, email, phone, password, role } = req.body;

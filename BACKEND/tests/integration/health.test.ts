@@ -12,7 +12,7 @@ describe('Health Check API (/health)', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toHaveProperty('status', 'ok');
-    expect(res.body).toHaveProperty('service', 'yatrabus-api');
+    expect(res.body).toHaveProperty('service', 'vedbus-api');
     expect(res.body).toHaveProperty('timestamp');
     expect(res.body).toHaveProperty('database');
   });
