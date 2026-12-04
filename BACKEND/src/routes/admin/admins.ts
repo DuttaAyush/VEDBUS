@@ -132,7 +132,7 @@ router.patch('/:id/toggle', async (req, res) => {
 
     const updated = await prisma.admin.update({
       where: { id },
-      data: { isActive: !target.isActive, tokenVersion: { increment: 1 } },
+      data: { isActive: !target.isActive },
       select,
     });
     return sendSuccess(res, updated, updated.isActive ? 'Admin account enabled.' : 'Admin account disabled.');

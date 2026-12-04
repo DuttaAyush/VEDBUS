@@ -23,7 +23,6 @@ model User {
   passwordHash    String
   role            Role             @default(USER)
   isActive        Boolean          @default(true)
-  tokenVersion    Int              @default(0)
   createdAt       DateTime         @default(now())
   
   busBookings     BusBooking[]
@@ -44,7 +43,6 @@ model Admin {
   passwordHash String
   role         AdminRole @default(ADMIN)
   isActive     Boolean   @default(true)
-  tokenVersion Int       @default(0)
   createdAt    DateTime  @default(now())
 }
 

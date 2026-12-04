@@ -5,6 +5,8 @@ import {
   generateAccessToken,
   generateRefreshToken,
   verifyRefreshToken,
+  authenticateJWT,
+  AuthRequest,
 } from '../middleware/auth';
 import { sendSuccess, sendError } from '../utils/response';
 
@@ -246,6 +248,52 @@ router.post('/login', async (req: Request, res: Response) => {
   } catch (err) {
     console.error('[auth/login]', err);
     return sendError(res, 'Failed to login. Please try again.', 500);
+  }
+});
+
+// ── GET /api/auth/me ──────────────────────────────────────────────
+router.get('/me', authenticateJWT, async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) {
+      return sendError(res, 'Unauthorized.', 401);
+    }
+
+    if (process.env.NODE_ENV !== 'production' && userId === 'dev-admin-uuid-001') {
+      return sendSuccess(res, {
+        id: 'dev-admin-uuid-001',
+        name: 'Super Admin',
+        email: 'admin@vedbus.com',
+        phone: '+91 99999 88888',
+        role: 'SUPER_ADMIN',
+        isActive: true,
+      });
+    }
+
+    const adminRecord = await prisma.admin.findUnique({
+      where: { id: userId },
+      select: { id: true, name: true, email: true, phone: true, role: true, isActive: true },
+    });
+
+    const account =
+      adminRecord ||
+      (await prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, name: true, email: true, phone: true, role: true, isActive: true },
+      }));
+
+    if (!account) {
+      return sendError(res, 'Account not found.', 401);
+    }
+
+    if (account.isActive === false) {
+      return sendError(res, 'Your account has been disabled.', 403);
+    }
+
+    return sendSuccess(res, account);
+  } catch (err) {
+    console.error('[auth/me]', err);
+    return sendError(res, 'Failed to verify session.', 500);
   }
 });
 
