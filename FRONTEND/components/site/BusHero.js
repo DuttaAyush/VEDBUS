@@ -147,32 +147,6 @@ export default function BusHero() {
       >
         {/* LEFT-ALIGNED HERO TEXT CONTENT */}
         <div className="max-w-3xl space-y-3 sm:space-y-4 text-left text-white">
-          {/* Official IATA Accreditation Trust Badge */}
-          <div className="mb-3 sm:mb-5 -mt-1 sm:-mt-2">
-            <div
-              className="inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/25 shadow-xl select-none w-fit"
-            >
-              <div className="px-2 py-1 bg-white rounded-xl flex items-center justify-center shrink-0 shadow-sm">
-                <img
-                  src="/images/iata-logo.svg"
-                  alt="Official IATA Logo"
-                  className="h-[22px] sm:h-[26px] w-auto object-contain"
-                />
-              </div>
-              <div className="flex flex-col text-left leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] sm:text-xs md:text-[13px] font-extrabold text-white tracking-wide">
-                    Proudly IATA Certified
-                  </span>
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                </div>
-                <span className="text-[10px] sm:text-[11px] font-medium text-white/80">
-                  Accreditation No. <span className="font-mono font-bold text-amber-300">14041134</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
           {/* Tag / Badge */}
           <div className="flex items-center gap-2 sm:gap-3 text-[#e5a97d] font-semibold text-[10px] sm:text-xs uppercase tracking-[0.25em] mb-1 sm:mb-2">
             <span className="w-8 sm:w-10 h-[1.5px] bg-[#e5a97d]/80 inline-block"></span>
