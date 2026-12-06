@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { apiFetch } from '@/lib/api';
-import { sendOtpEmail } from '@/lib/emailjs';
 
 export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
   const [mounted, setMounted] = useState(false);
@@ -104,30 +103,26 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
     }
 
     setOtpSending(true);
-    setErrors((prev) => ({ ...prev, general: '' }));
-
-    const generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+    setErrors((prev) => ({ ...prev, email: '', otp: '', general: '' }));
 
     try {
-      sendOtpEmail(cleanEmail, generatedOtp).catch((e) =>
-        console.warn('[EmailJS] Async delivery note:', e)
-      );
-
       const res = await apiFetch('/api/auth/send-otp', {
         method: 'POST',
-        body: JSON.stringify({ email: cleanEmail, otp: generatedOtp }),
+        body: JSON.stringify({ email: cleanEmail }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setErrors((prev) => ({ ...prev, otp: data.message || 'Failed to send OTP. Please try again.' }));
+        return;
+      }
 
       lastOtpSentRef.current = Date.now();
       lastOtpEmailRef.current = cleanEmail;
       setOtpCooldown(20);
       setOtpSentMessage(data.message || 'OTP sent successfully');
     } catch {
-      lastOtpSentRef.current = Date.now();
-      lastOtpEmailRef.current = cleanEmail;
-      setOtpCooldown(20);
-      setOtpSentMessage('OTP sent successfully');
+      setErrors((prev) => ({ ...prev, otp: 'Network error while sending OTP. Please try again.' }));
     } finally {
       setOtpSending(false);
     }

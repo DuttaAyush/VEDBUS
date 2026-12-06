@@ -1,4 +1,5 @@
 ﻿import { Router, Request, Response } from 'express';
+import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../prisma';
 import {
@@ -9,8 +10,10 @@ import {
   AuthRequest,
 } from '../middleware/auth';
 import { sendSuccess, sendError } from '../utils/response';
+import { sendOtpEmail } from '../lib/emailjs';
 
 const router = Router();
+const otpStore = new Map<string, { code: string; expiresAt: number; lastSentAt: number }>();
 
 const REFRESH_COOKIE = 'yatra_refresh';
 const COOKIE_OPTIONS = {
@@ -64,18 +67,36 @@ router.post('/register', async (req: Request, res: Response) => {
 router.post('/send-otp', async (req: Request, res: Response) => {
   try {
     const { email, phone } = req.body;
-    const identifier = (email || phone || '').trim();
+    const identifier = (email || phone || '').trim().toLowerCase();
 
     if (!identifier) {
       return sendError(res, 'Email or phone number is required.', 400);
     }
 
-    const demoOtp = '123456';
-    console.log(`[AUTH-OTP] Dispatched 6-digit verification code to ${identifier}: ${demoOtp}`);
+    const existing = otpStore.get(identifier);
+    const now = Date.now();
+    if (existing?.lastSentAt && now - existing.lastSentAt < 20000) {
+      const waitSeconds = Math.ceil((20000 - (now - existing.lastSentAt)) / 1000);
+      return sendError(res, `Please wait ${waitSeconds}s before requesting a new OTP.`, 429);
+    }
+
+    // Always generate a cryptographically random 6-digit OTP on the server
+    const activeOtp = crypto.randomInt(100000, 1000000).toString();
+    otpStore.set(identifier, {
+      code: activeOtp,
+      expiresAt: now + 10 * 60 * 1000, // 10 minutes expiry
+      lastSentAt: now,
+    });
+
+    if (identifier.includes('@')) {
+      await sendOtpEmail(identifier, activeOtp);
+    }
+
+    console.log(`[AUTH-OTP] Generated & dispatched 6-digit verification code to ${identifier}: ${activeOtp}`);
 
     return sendSuccess(
       res,
-      { code: process.env.NODE_ENV !== 'production' ? demoOtp : undefined },
+      { otpSent: true, code: process.env.NODE_ENV !== 'production' ? activeOtp : undefined },
       'OTP sent successfully.'
     );
   } catch (err) {
@@ -210,13 +231,22 @@ router.post('/login', async (req: Request, res: Response) => {
     // Verify password if provided and not an OTP / demo bypass
     if (password && user.passwordHash !== 'dev_mock_hash') {
       const isMatch = await bcrypt.compare(password, user.passwordHash);
-      // Allow 6-digit OTP codes in non-production (no real SMS integration yet) or when isOtp is requested
-      const isDevOtpBypass = (process.env.NODE_ENV !== 'production' || req.body.isOtp) && /^\d{6}$/.test(password);
+      const storedOtp = otpStore.get(identifier.toLowerCase());
+      const isOtpValid = Boolean(
+        req.body.isOtp &&
+          storedOtp &&
+          storedOtp.expiresAt > Date.now() &&
+          storedOtp.code === String(password).trim()
+      );
+      if (isOtpValid) {
+        otpStore.delete(identifier.toLowerCase());
+      }
+      const isDevOtpBypass = process.env.NODE_ENV !== 'production' && !req.body.isOtp && /^\d{6}$/.test(password);
       const isAdminDevBypass = process.env.NODE_ENV !== 'production' &&
         (user.role === 'ADMIN' || user.role === 'SUPER_ADMIN') &&
         (password === 'admin' || password === 'admin123' || password === 'Admin@123' || password === 'Password@123' || password === 'superadmin');
 
-      if (!isMatch && !isDevOtpBypass && !isAdminDevBypass) {
+      if (!isMatch && !isOtpValid && !isDevOtpBypass && !isAdminDevBypass) {
         return sendError(res, 'Invalid password or verification code.', 401);
       }
     }
