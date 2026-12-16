@@ -15,7 +15,7 @@ function resolveApiBaseUrl() {
 
 export const API_BASE_URL = resolveApiBaseUrl();
 
-const AUTH_ENDPOINTS = ['/api/auth/login', '/api/auth/refresh', '/api/auth/logout', '/api/auth/send-otp', '/api/auth/request-otp'];
+const AUTH_ENDPOINTS = ['/api/auth/login', '/api/auth/refresh', '/api/auth/logout', '/api/auth/send-otp', '/api/auth/request-otp', '/api/auth/admin/request-otp', '/api/auth/admin/verify-otp'];
 let refreshPromise;
 
 function readAccessToken() {
